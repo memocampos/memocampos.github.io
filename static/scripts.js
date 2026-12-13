@@ -292,11 +292,15 @@ function generateHTML(away, awayscore, homescore, home, matchid) {
 // so the record/probability text stays identical whether it's just been created or updated in place.
 function buildProbLineContent(team, matchid) {
     var text = team;
-    if (localStorage.getItem("WinLossCheckbox") == "TRUE")
-        text += ' ' + sessionStorage.getItem(team + "-games");
+    // Skip the record/probability when that data isn't cached (e.g. the API hit its quota),
+    // instead of printing "null" on the ticker.
+    var games = sessionStorage.getItem(team + "-games");
+    if (localStorage.getItem("WinLossCheckbox") == "TRUE" && games != null)
+        text += ' ' + games;
 
-    if (localStorage.getItem("ProbCheckbox") == "TRUE")
-        text += ' ' + arrow(parseInt(sessionStorage.getItem(matchid + "-" + team))) + sessionStorage.getItem(matchid + "-" + team) + '%';
+    var probability = sessionStorage.getItem(matchid + "-" + team);
+    if (localStorage.getItem("ProbCheckbox") == "TRUE" && probability != null)
+        text += ' ' + arrow(parseInt(probability)) + probability + '%';
     return text;
 }
 
@@ -559,7 +563,7 @@ async function Probabilities() {
         getProbabilities()
             .then(result => {
 
-                if (result.sport_event_probabilities.length > 0)
+                if (result && result.sport_event_probabilities && result.sport_event_probabilities.length > 0)
                     ProbabilitiesLength = result.sport_event_probabilities.length;
                 else
                     ProbabilitiesLength = 0;
