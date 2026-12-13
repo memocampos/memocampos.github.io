@@ -389,7 +389,7 @@ function generateHTMLStandings(teamAbbreviation, teamName, rank, win, loss, draw
 
 async function getStandings() {
     var requestOptions = { method: 'GET', redirect: 'follow', origin: '*' };
-    let response = await fetch("https://vyidloxhgnzajfy5slqzmswtau0olabe.lambda-url.us-west-1.on.aws/?action=standings", requestOptions);
+    let response = await fetch("https://aysvzmmh5lbbh5sgnfk5obgap40nxnnq.lambda-url.us-west-1.on.aws/?action=standings", requestOptions);
     let data = await response.json();
     var myJSON = JSON.stringify(data);
     sessionStorage.setItem("StandingsJSON", myJSON);
@@ -537,7 +537,7 @@ function displayStandings(textHTML) {
 async function getProbabilities() {
 
     var requestOptions = { method: 'GET',  redirect: 'follow', origin: '*' };
-    let response = await fetch("https://vyidloxhgnzajfy5slqzmswtau0olabe.lambda-url.us-west-1.on.aws/?action=probabilities", requestOptions);
+    let response = await fetch("https://aysvzmmh5lbbh5sgnfk5obgap40nxnnq.lambda-url.us-west-1.on.aws/?action=probabilities", requestOptions);
     let data = await response.json();
     return data;
 }
@@ -588,7 +588,7 @@ async function Probabilities() {
 
 async function getScores() {
     var requestOptions = { method: 'GET',  redirect: 'follow' };
-    let response = await fetch("https://vyidloxhgnzajfy5slqzmswtau0olabe.lambda-url.us-west-1.on.aws/?action=scores", requestOptions);
+    let response = await fetch("https://aysvzmmh5lbbh5sgnfk5obgap40nxnnq.lambda-url.us-west-1.on.aws/?action=scores", requestOptions);
     let data = await response.json();
     console.log(data);
     return data;
